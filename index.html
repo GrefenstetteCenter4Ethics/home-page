@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Storytelling Lab | Grefenstette Center</title>
+    <style>
+        :root {
+            --primary: #2d3436;
+            --accent: #d63031; /* A scholarly red accent */
+            --bg: #fdfcfb;
+            --text: #2d3436;
+            --gray: #636e72;
+        }
+        body {
+            font-family: "Georgia", serif; /* More academic feel */
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+        }
+        nav {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a { text-decoration: none; color: var(--primary); margin-left: 20px; font-weight: bold; font-family: sans-serif; font-size: 0.9rem;}
+        
+        header {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: #fff;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        
+        /* Research Grid */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .research-card {
+            background: white;
+            border: 1px solid #e1e1e1;
+            padding: 1.5rem;
+            transition: transform 0.2s;
+        }
+        .research-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .tag {
+            background: #f1f2f6;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            font-family: sans-serif;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+        h1, h2, h3 { font-family: sans-serif; }
+        .meta { font-size: 0.85rem; color: var(--gray); margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="font-weight: bold; letter-spacing: 1px;">DS LAB</div>
+    <div>
+        <a href="#about">Mission</a>
+        <a href="#research">Research Repository</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header>
+    <h1>Digital Storytelling Lab</h1>
+    <p style="max-width: 600px; margin: 0 auto; font-style: italic;">
+        A collaborative space at the Carl G. Grefenstette Center for Ethics in Science, Technology and Law.
+    </p>
+</header>
+
+<div class="container">
+    <section id="about" style="margin-bottom: 4rem;">
+        <h2>The Mission</h2>
+        <p>We explore the human side of the algorithmic age. Our work centers on digital solidarity, community-based technology models, and the ethics of artificial intelligence.</p>
+    </section>
+
+    <hr>
+
+    <section id="research">
+        <h2>Research Repository</h2>
+        <p>Selected work from Grefenstette Center scholars and collaborators.</p>
+        
+        <div class="research-grid">
+            <article class="research-card">
+                <span class="tag">Ethics</span>
+                <h3>Sycophancy in Large Language Models</h3>
+                <p class="meta">By Lab Staff | Published 2025</p>
+                <p>An analysis of how AI models mirror user bias to the detriment of objective truth.</p>
+                <a href="#" style="color: var(--accent);">View Paper &rarr;</a>
+            </article>
+
+            <article class="research-card">
+                <span class="tag">Community Tech</span>
+                <h3>Digital Solidarity Frameworks</h3>
+                <p class="meta">By Grefenstette Scholars | Published 2026</p>
+                <p>Moving beyond digital equity toward models of mutual aid and local autonomy.</p>
+                <a href="#" style="color: var(--accent);">View Paper &rarr;</a>
+            </article>
+
+            <article class="research-card">
+                <span class="tag">Humanities</span>
+                <h3>Cognitive Deskilling in the AI Age</h3>
+                <p class="meta">By Center Researchers | Forthcoming</p>
+                <p>Researching the impact of automated reasoning on student critical thinking skills.</p>
+                <a href="#" style="color: var(--accent);">Abstract &rarr;</a>
+            </article>
+        </div>
+    </section>
+</div>
+
+<footer style="background: #2d3436; color: white; padding: 3rem 2rem; margin-top: 5rem; text-align: center;">
+    <p>Carl G. Grefenstette Center for Ethics in Science, Technology and Law</p>
+    <p style="font-size: 0.8rem; opacity: 0.7;">Duquesne University</p>
+</footer>
+
+</body>
+</html>
