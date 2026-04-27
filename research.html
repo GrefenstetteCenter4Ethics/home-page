@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Repository | DS Lab</title>
+    <style>
+        :root { --primary: #2d3436; --accent: #d63031; --bg: #fdfcfb; --text: #2d3436; }
+        body { font-family: "Georgia", serif; line-height: 1.6; color: var(--text); background: var(--bg); margin: 0; }
+        nav { padding: 1rem 2rem; display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; background: #fff; }
+        nav a { text-decoration: none; color: var(--primary); margin-left: 20px; font-family: sans-serif; font-weight: bold; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; display: flex; gap: 3rem; }
+        
+        .sidebar { width: 280px; font-family: sans-serif; position: sticky; top: 2rem; height: fit-content; }
+        .search-box { width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 1.5rem; font-size: 1rem; box-sizing: border-box; }
+        .filter-group { margin-bottom: 1.5rem; }
+        .filter-group h4 { margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.75rem; color: #636e72; }
+        select { width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 4px; background: white; }
+
+        .results { flex-grow: 1; }
+        .paper-entry { background: white; border: 1px solid #eee; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 4px; transition: 0.2s; }
+        .paper-entry:hover { border-color: var(--accent); }
+        .paper-entry h3 { margin: 0; font-family: sans-serif; color: var(--accent); font-size: 1.3rem; }
+        .meta { font-size: 0.85rem; color: #636e72; margin: 0.5rem 0; font-family: sans-serif; }
+        .hidden { display: none; }
+        .tag { background: #f1f2f6; padding: 2px 8px; border-radius: 3px; margin-right: 5px; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div style="font-family: sans-serif; font-weight: bold;">DS LAB</div>
+    <div><a href="index.html">Home</a><a href="research.html">Research</a></div>
+</nav>
+
+<div class="container">
+    <aside class="sidebar">
+        <h3>Repository</h3>
+        <input type="text" id="searchInput" placeholder="Search keywords..." onkeyup="filterResearch()">
+        
+        <div class="filter-group">
+            <h4>Topic</h4>
+            <select id="topicFilter" onchange="filterResearch()">
+                <option value="all">All Topics</option>
+                <option value="AI Ethics">AI Ethics</option>
+                <option value="History of Science">History of Science</option>
+                <option value="Digital Solidarity">Digital Solidarity</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <h4>Author</h4>
+            <select id="authorFilter" onchange="filterResearch()">
+                <option value="all">All Authors</option>
+                <option value="John Slattery">John Slattery</option>
+                <option value="Grefenstette Staff">Grefenstette Staff</option>
+            </select>
+        </div>
+    </aside>
+
+    <main class="results" id="researchList">
+        <article class="paper-entry" data-topic="AI Ethics" data-author="John Slattery">
+            <h3>Pope Francis can help chart A.I.'s way forward</h3>
+            <p class="meta">America Magazine | Feb 2025</p>
+            <p>An exploration of global ethical leadership in the era of automated reasoning.</p>
+            <a href="https://www.americamagazine.org/author/john-p-slattery/" target="_blank">Read Article &rarr;</a>
+        </article>
+
+        <article class="paper-entry" data-topic="AI Ethics" data-author="John Slattery">
+            <h3>A Nuclear Future Is Not Inevitable</h3>
+            <p class="meta">Commonweal Magazine | Feb 2025</p>
+            <p>Examining the intersection of Big Tech, energy demands, and democratic algorithms.</p>
+            <a href="https://www.commonwealmagazine.org/nuclear-power-amazon-microsoft-trump-biden-slattery-ai" target="_blank">Read Article &rarr;</a>
+        </article>
+
+        <article class="paper-entry" data-topic="History of Science" data-author="John Slattery">
+            <h3>Reconsidering Eugenics in Science and Religion Scholarship</h3>
+            <p class="meta">Zygon: Journal of Religion and Science | Aug 2024</p>
+            <p>A reflection on institutional complicity and the historical lineage of eugenics and racism.</p>
+            <a href="https://www.zygonjournal.org/articles/10.16995/zygon.17110/" target="_blank">View Paper &rarr;</a>
+        </article>
+
+        <article class="paper-entry" data-topic="History of Science" data-author="John Slattery">
+            <h3>Eugenics was everywhere 100 years ago</h3>
+            <p class="meta">America Magazine | May 2024</p>
+            <p>The lasting legacy of warped statistics and the ethical questions science failed to ask.</p>
+            <a href="https://www.americamagazine.org/author/john-p-slattery/" target="_blank">Read Article &rarr;</a>
+        </article>
+
+        <article class="paper-entry" data-topic="AI Ethics" data-author="John Slattery">
+            <h3>Encountering Artificial Intelligence: Ethical Explorations</h3>
+            <p class="meta">Pickwick Press / JMT | 2024</p>
+            <p>Co-authored chapter for the AI Research Group of the Holy See.</p>
+            <a href="https://jmt.scholasticahq.com/issue/8579" target="_blank">View Resource &rarr;</a>
+        </article>
+    </main>
+</div>
+
+<script>
+function filterResearch() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const topicValue = document.getElementById('topicFilter').value;
+    const authorValue = document.getElementById('authorFilter').value;
+    const papers = document.querySelectorAll('.paper-entry');
+
+    papers.forEach(paper => {
+        const text = paper.innerText.toLowerCase();
+        const topic = paper.getAttribute('data-topic');
+        const author = paper.getAttribute('data-author');
+
+        const matchesSearch = text.includes(searchTerm);
+        const matchesTopic = (topicValue === 'all' || topic === topicValue);
+        const matchesAuthor = (authorValue === 'all' || author === authorValue);
+
+        if (matchesSearch && matchesTopic && matchesAuthor) {
+            paper.classList.remove('hidden');
+        } else {
+            paper.classList.add('hidden');
+        }
+    });
+}
+</script>
+
+</body>
+</html>
