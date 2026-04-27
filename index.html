@@ -5,47 +5,117 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Storytelling Lab | Grefenstette Center</title>
     <style>
-        :root { --primary: #2d3436; --accent: #d63031; --bg: #fdfcfb; --text: #2d3436; }
-        body { font-family: "Georgia", serif; line-height: 1.7; color: var(--text); background: var(--bg); margin: 0; }
-        nav { padding: 1rem 2rem; display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; background: #fff; position: sticky; top: 0; z-index: 100; }
-        nav a { text-decoration: none; color: var(--primary); margin-left: 20px; font-family: sans-serif; font-weight: bold; }
-        header { padding: 5rem 2rem; text-align: center; background: #fff; }
-        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
-        h1, h2 { font-family: sans-serif; }
-        .cta-box { background: #f1f2f6; padding: 2rem; border-left: 5px solid var(--accent); margin-top: 2rem; }
-        footer { background: #2d3436; color: white; padding: 3rem 2rem; margin-top: 5rem; text-align: center; }
+        :root { --primary: #2d3436; --accent: #d63031; --bg: #fdfcfb; --text: #2d3436; --gray: #636e72; }
+        
+        * { box-sizing: border-box; }
+        body { font-family: "Georgia", serif; line-height: 1.6; color: var(--text); background: var(--bg); margin: 0; }
+        
+        /* Mobile-Friendly Nav */
+        nav { padding: 1rem 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid #ddd; background: #fff; position: sticky; top: 0; z-index: 1000; }
+        nav .logo { font-family: sans-serif; font-weight: bold; letter-spacing: 1px; color: var(--primary); text-decoration: none; }
+        nav .links a { text-decoration: none; color: var(--primary); margin-left: 15px; font-family: sans-serif; font-size: 0.9rem; font-weight: bold; }
+
+        header { padding: 4rem 1rem; text-align: center; background: #fff; border-bottom: 1px solid #eee; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+        /* Social Icons */
+        .social-links { margin-top: 1.5rem; display: flex; justify-content: center; gap: 20px; }
+        .social-links a { font-family: sans-serif; font-size: 0.8rem; text-decoration: none; color: var(--gray); border: 1px solid #ddd; padding: 5px 12px; border-radius: 20px; transition: 0.3s; }
+        .social-links a:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+        /* Media Grid */
+        .section-title { font-family: sans-serif; border-bottom: 2px solid var(--accent); display: inline-block; margin-bottom: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        
+        .project-card { background: white; border: 1px solid #eee; border-radius: 8px; overflow: hidden; }
+        .media-placeholder { width: 100%; height: 200px; background: #dfe6e9; display: flex; align-items: center; justify-content: center; color: #b2bec3; font-family: sans-serif; font-style: italic; }
+        .project-info { padding: 1.5rem; }
+        .project-info h3 { margin-top: 0; font-family: sans-serif; font-size: 1.2rem; }
+
+        /* Blog Section */
+        .blog-post { display: flex; gap: 2rem; margin-bottom: 2rem; align-items: flex-start; }
+        .blog-date { font-family: sans-serif; font-size: 0.8rem; color: var(--gray); min-width: 100px; }
+        .blog-content h4 { margin: 0; font-family: sans-serif; color: var(--primary); }
+        .blog-content h4 a { text-decoration: none; color: inherit; }
+        .blog-content h4 a:hover { color: var(--accent); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .blog-post { flex-direction: column; gap: 0.5rem; }
+            header h1 { font-size: 1.8rem; }
+        }
+
+        footer { background: #2d3436; color: white; padding: 4rem 2rem; text-align: center; margin-top: 4rem; }
     </style>
 </head>
 <body>
 
 <nav>
-    <div style="font-family: sans-serif; font-weight: bold; letter-spacing: 1px;">DS LAB</div>
-    <div>
-        <a href="index.html">Home</a>
-        <a href="research.html">Research Repository</a>
+    <a href="index.html" class="logo">DS LAB</a>
+    <div class="links">
+        <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
+        <a href="research.html">Research</a>
     </div>
 </nav>
 
 <header>
     <h1>Digital Storytelling Lab</h1>
-    <p style="font-style: italic;">At the Carl G. Grefenstette Center for Ethics in Science, Technology and Law</p>
+    <p>Interrogating the Digital Age through Narrative & Solidarity</p>
+    <div class="social-links">
+        <a href="https://youtube.com/@YourHandle" target="_blank">YouTube</a>
+        <a href="https://tiktok.com/@YourHandle" target="_blank">TikTok</a>
+        <a href="https://instagram.com/YourHandle" target="_blank">Instagram</a>
+    </div>
 </header>
 
 <div class="container">
-    <section>
-        <h2>A New Narrative for Technology</h2>
-        <p>The Digital Storytelling Lab is a research and creative hub dedicated to exploring how humans relate to, resist, and reshape the digital age. We focus on community-based technology, the ethics of AI, and historically grounded approaches to digital literacy.</p>
-        
-        <div class="cta-box">
-            <h3>Explore the Research</h3>
-            <p>Access our filterable archive of publications on AI ethics, eugenics in science, and digital solidarity.</p>
-            <a href="research.html" style="font-family: sans-serif; font-weight: bold; color: var(--accent);">Visit the Repository &rarr;</a>
+    
+    <section id="projects">
+        <h2 class="section-title">Project Showcase</h2>
+        <div class="grid">
+            <div class="project-card">
+                <div class="media-placeholder">Featured Video/Image Placeholder</div>
+                <div class="project-info">
+                    <h3>Faith in a Digital Age</h3>
+                    <p>Documenting the intersection of spirituality and technology through community storytelling.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="media-placeholder">Featured Video/Image Placeholder</div>
+                <div class="project-info">
+                    <h3>The Hacking4Humanity Series</h3>
+                    <p>Highlights from the 2026 ethics-focused hackathon finals at Duquesne.</p>
+                </div>
+            </div>
         </div>
     </section>
+
+    <section id="blog">
+        <h2 class="section-title">Lab Dispatches</h2>
+        
+        <div class="blog-post">
+            <div class="blog-date">APR 25, 2026</div>
+            <div class="blog-content">
+                <h4><a href="#">On the Ethics of Community-Based AI</a></h4>
+                <p>Reflecting on our recent workshops in Pittsburgh and the need for digital autonomy...</p>
+            </div>
+        </div>
+
+        <div class="blog-post">
+            <div class="blog-date">MAR 12, 2026</div>
+            <div class="blog-content">
+                <h4><a href="#">Visualizing the Unseen: Storytelling and Data</a></h4>
+                <p>How our lab is using creative media to explain complex algorithmic bias...</p>
+            </div>
+        </div>
+    </section>
+
 </div>
 
 <footer>
-    <p>Carl G. Grefenstette Center | Duquesne University</p>
+    <p>Carl G. Grefenstette Center for Ethics in Science, Technology and Law</p>
+    <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 10px;">Autonomy • Solidarity • Storytelling</p>
 </footer>
 
 </body>
